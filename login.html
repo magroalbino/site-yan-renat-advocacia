@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173a31">
+  <title>Entrar ou criar conta | Yan Renat Advocacia</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-nav.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body class="account-page-body">
+  <a class="skip-link" href="#account-main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Yan Renat Advocacia — página inicial">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="brand-yr.png" alt=""></span>
+        <span class="brand-copy"><strong>Yan Renat</strong><small>Advocacia e Consultoria Jurídica</small></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="index.html#escritorio">O escritório</a>
+        <a href="index.html#atuacao">Atuação</a>
+        <a href="index.html#artigos">Artigos</a>
+        <a class="nav-contact" href="index.html#contato">Fale conosco <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="header-controls">
+        <a class="account-icon-link" href="login.html" aria-label="Acesse sua conta" title="Acesse sua conta">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path></svg>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="account-main" class="account-page">
+    <section class="account-panel" aria-labelledby="account-title">
+      <h1 id="account-title">Acesse sua conta</h1>
+      <p class="account-intro">Entre na sua conta ou cadastre seus dados para continuar.</p>
+      <div class="account-mode-switch" aria-label="Acesso à conta">
+        <button id="show-login" type="button" aria-pressed="true">Entrar</button>
+        <button id="show-register" type="button" aria-pressed="false">Criar conta</button>
+      </div>
+      <p id="account-status" class="comment-status" role="status" aria-live="polite"></p>
+      <form id="login-form" class="account-form">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" name="email" type="email" maxlength="254" autocomplete="username" required>
+        <label for="login-password">Senha</label>
+        <input id="login-password" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
+        <button class="button button-dark" type="submit">Entrar</button>
+      </form>
+      <form id="register-form" class="account-form" hidden>
+        <label for="register-name">Seu nome</label>
+        <input id="register-name" name="name" type="text" maxlength="100" autocomplete="name" required>
+        <label for="register-email">E-mail</label>
+        <input id="register-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        <label for="register-password">Crie uma senha (mínimo de 8 caracteres)</label>
+        <input id="register-password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        <button class="button button-dark" type="submit">Criar conta</button>
+      </form>
+      <div id="account-session" class="account-session" hidden>
+        <p id="account-session-info"></p>
+        <div id="admin-account-panel" class="admin-account-panel" hidden>
+          <a class="button button-dark" href="admin.html">Painel administrativo</a>
+        </div>
+        <div class="account-session-actions">
+          <button id="account-logout" class="button button-outline" type="button">Sair da conta</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

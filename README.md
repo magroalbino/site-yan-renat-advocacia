@@ -1,137 +1,34 @@
-# Yan Renat Advocacia e Consultoria Jurídica
+# Yan Renat Advocacia
 
-## 📌 Descrição do Projeto
-Site institucional do **Yan Renat Advocacia e Consultoria Jurídica**, desenvolvido com **HTML5, CSS3 e JavaScript puro**. O projeto tem como objetivo apresentar o escritório, suas áreas de atuação, artigos informativos e um canal de contato funcional.
+Site institucional estático com API de comentários no mesmo repositório. Os comentários são publicados imediatamente e ficam armazenados no MongoDB. Visitantes comentam com nome e texto; quem cria uma conta comenta com o nome do perfil. Autores podem remover os próprios comentários, e o administrador pode remover qualquer comentário.
 
-O layout é **moderno, responsivo e otimizado para desktop e dispositivos móveis**, contando com menu hamburger em telas menores e botão flutuante de WhatsApp para contato rápido.
+## Executar localmente
 
-Os artigos jurídicos são carregados dinamicamente a partir de um **backend separado**, garantindo escalabilidade e facilidade de atualização de conteúdo.
+1. Instale o Node.js 20 ou superior.
+2. Copie `.env.example` para `.env` e configure `MONGODB_URI` e `SESSION_SECRET` (um valor aleatório de pelo menos 32 bytes). `ADMIN_EMAIL` e `ADMIN_PASSWORD` são opcionais para uma conta administrativa alternativa.
+3. Instale as dependências e inicie o site:
 
----
-
-## 🎯 Objetivos do Site
-- Apresentar o escritório e sua proposta profissional
-- Divulgar áreas de atuação e produtos jurídicos
-- Publicar artigos jurídicos de forma dinâmica
-- Facilitar o contato com clientes e interessados
-- Garantir navegação simples, rápida e responsiva
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-### Frontend
-- **HTML5** – Estrutura semântica do site
-- **CSS3** – Estilização e responsividade
-  - Estilos inline
-  - Arquivo externo `styles.css`
-- **JavaScript (Vanilla)**
-  - Menu mobile (toggle)
-  - Carregamento dinâmico de artigos
-  - Feedback visual de envio do formulário
-
-### Bibliotecas e Serviços
-- **Font Awesome** – Ícones sociais e WhatsApp
-- **Google Fonts** – Oswald, Roboto e Poppins
-- **Formspree** – Envio de formulário de contato sem backend próprio
-
-### Backend (Separado)
-- **Node.js + MongoDB**
-- Hospedado no **Vercel**
-- Responsável por fornecer os artigos jurídicos via API REST
-
----
-
-## 📂 Estrutura do Projeto
-
-```
-site-yan-renat-advocacia/
-├── index.html       # Página inicial
-├── artigos.html     # Página de leitura de artigos
-├── scripts.js       # Menu, listagem de artigos e formulário de contato
-├── styles.css       # Estilos globais
-├── images/          # Imagens e favicon
-├── vite.config.js   # Configuração do servidor e build multipágina
-└── package.json     # Scripts e dependências
-```
-
----
-
-## ⚙️ Funcionalidades Principais
-
-- Navegação suave por âncoras:
-  - `#home`, `#sobre`, `#areas`, `#produtos`, `#artigos`, `#contato`
-- Logo clicável com retorno ao topo da página
-- Menu responsivo com botão hamburger em telas menores
-- Banner principal (hero) com imagem de fundo e overlay
-- Seções institucionais:
-  - Sobre o escritório
-  - Áreas de atuação
-  - Produtos jurídicos
-  - Artigos jurídicos
-  - Contato
-- Carregamento dinâmico de artigos via **fetch API**
-- Formulário de contato funcional integrado ao **Formspree**
-- Mensagem de sucesso após envio do formulário
-- Botão flutuante de WhatsApp com link direto
-
----
-
-## 🔗 Integrações
-
-### API de Artigos Jurídicos
-Os artigos são carregados dinamicamente a partir do backend:
-
-```
-GET https://site-backend-yan-renat-advocacia.vercel.app/api/artigos
-```
-
-Essa abordagem permite atualizar conteúdos jurídicos sem necessidade de alterações no frontend.
-
-### Formulário de Contato
-- Envio de mensagens via **Formspree**
-- Destinatário: `yanrenat@gmail.com`
-- Não requer backend próprio para o formulário
-
----
-
-## 📱 Responsividade
-- Layout adaptado para diferentes resoluções
-- Menu mobile com toggle
-- Botões e textos ajustados para leitura confortável em smartphones
-
----
-
-## 🚀 Como Executar o Projeto Localmente
-
-1. Instale as dependências:
-
-```bash
+```sh
 npm install
+npm start
 ```
 
-2. Inicie o servidor local:
+Abra <http://localhost:3000>. Sem `MONGODB_URI`, as páginas ainda carregam, mas a API de comentários informa que está indisponível.
 
-```bash
-npm run dev
-```
+## Publicar o site e a API
 
-Para gerar os arquivos de publicação, execute:
+O GitHub pode continuar sendo o repositório do código, mas o GitHub Pages não executa Node.js nem persiste comentários. Para publicar site e API juntos, importe este mesmo repositório na Vercel e configure `MONGODB_URI` e `SESSION_SECRET`. `ADMIN_EMAIL` e `ADMIN_PASSWORD` são opcionais caso queira uma conta administrativa adicional. Use segredos fortes e mantenha todos os valores fora do Git. Os arquivos do site ficam na raiz; a função da API fica em `api/`.
 
-```bash
-npm run build
-```
+Em `login.html`, qualquer visitante pode criar uma conta com nome, e-mail e senha (mínimo de 8 caracteres) ou entrar em uma conta existente. O cadastro não exige confirmação por e-mail. A conta `yan` tem acesso ao painel em `admin.html` e pode excluir qualquer comentário; usuários comuns podem remover apenas os próprios. As sessões são assinadas e guardadas em cookie `HttpOnly`, `SameSite=Strict`, com duração de oito horas.
 
-O Vite gera as duas páginas (`index.html` e `artigos.html`) na pasta `dist/`.
+## API de comentários
 
----
+- `GET /api/comentarios/:slug?limit=50&page=1` — lista comentários públicos do artigo.
+- `POST /api/comentarios/:slug` — publica `{ "nome": "...", "texto": "..." }`; com sessão de usuário, o servidor usa o nome da conta.
+- `DELETE /api/comentarios/:id` — remove com o token de visitante, a conta autora ou a sessão administrativa.
+- `POST /api/auth/register` — cria uma conta com `{ "name": "...", "email": "...", "password": "..." }`.
+- `POST /api/auth/login` e `POST /api/auth/logout` — iniciam e encerram sessões de usuário ou administrador.
+- `GET /api/auth/session` — informa se a sessão atual está autenticada.
+- `GET /api/health` — verifica o estado da API e da conexão com o banco.
 
-## 📄 Licença
-Projeto de uso institucional e privado. Todos os direitos reservados ao **Yan Renat Advocacia e Consultoria Jurídica**.
-
----
-
-## ✍️ Autor
-
-**Yan Renat**  
-Advocacia e Consultoria Jurídica
+Comentários são públicos. O formulário avisa para não enviar documentos, dados pessoais ou informações confidenciais de casos jurídicos.

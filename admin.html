@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173a31">
+  <title>Painel administrativo | Yan Renat Advocacia</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="styles.css">
+  <script src="articles.js" defer></script>
+  <script src="site-nav.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#admin-main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Yan Renat Advocacia — página inicial">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="brand-yr.png" alt=""></span>
+        <span class="brand-copy"><strong>Yan Renat</strong><small>Advocacia e Consultoria Jurídica</small></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="index.html#escritorio">O escritório</a>
+        <a href="index.html#atuacao">Atuação</a>
+        <a href="index.html#artigos">Artigos</a>
+        <a class="nav-contact" href="index.html#contato">Fale conosco <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="header-controls">
+        <a class="account-icon-link" href="login.html" aria-label="Acesse sua conta" title="Acesse sua conta">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path></svg>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="admin-main" class="admin-page">
+    <section class="admin-panel" aria-labelledby="admin-title">
+      <p class="eyebrow">Área restrita</p>
+      <h1 id="admin-title">Painel administrativo</h1>
+      <p class="admin-panel-intro">Gerencie os comentários publicados nos artigos jurídicos.</p>
+      <p id="admin-status" class="comment-status" role="status" aria-live="polite">Verificando acesso...</p>
+      <div id="admin-access-required" class="admin-access-required" hidden>
+        <a class="button button-dark" href="login.html">Acessar conta</a>
+      </div>
+      <div id="admin-dashboard" hidden>
+        <div class="admin-panel-toolbar">
+          <p id="admin-account-name"></p>
+          <button id="admin-logout" class="button button-outline" type="button">Sair da conta</button>
+        </div>
+        <div id="admin-articles" class="admin-articles"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

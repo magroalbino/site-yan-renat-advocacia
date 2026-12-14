@@ -1,191 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self'; connect-src 'self' https://site-backend-yan-renat-advocacia.vercel.app; form-action 'self' https://formspree.io; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
-    <title>Yan Renat Advocacia e Consultoria Jurídica</title>
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-
-    <link rel="stylesheet" href="styles.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Roboto:wght@400;500&family=Poppins:wght@300;400&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173a31">
+  <meta name="description" content="Yan Renat Advocacia e Consultoria Jurídica — atuação em Direito do Trabalho, Previdenciário e Migratório. Atendimento em Salvador e online.">
+  <title>Yan Renat Advocacia | Direito com estratégia e atenção</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="articles.js" defer></script>
+  <script src="site-nav.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-    <!-- Cabeçalho -->
-    <header class="header">
-        <div class="container">
-            <!-- Logo agora é um link para o topo da página -->
-            <a href="#home" class="logo">
-                <img src="images/logo-yan-renat3.jpg"
-                    alt="Logotipo do escritório Yan Renat Advocacia e Consultoria Jurídica" class="logo-img">
-            </a>
-
-            <button class="menu-toggle" aria-label="Toggle Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-
-            <nav class="nav">
-                <ul class="nav-list">
-                    <li><a href="#sobre">Sobre</a></li>
-                    <li><a href="#areas">Áreas de Atuação</a></li>
-                    <li><a href="#artigos">Artigos Jurídicos</a></li>
-                </ul>
-            </nav>
-
-            <div class="header-actions">
-                <div class="social-top">
-                    <a href="https://www.linkedin.com/in/yan-leite/" target="_blank" rel="noopener noreferrer"
-                        aria-label="LinkedIn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://www.instagram.com/yanrenat.adv/" target="_blank" rel="noopener noreferrer"
-                        aria-label="Instagram">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://x.com/yanrenatleite" target="_blank" rel="noopener noreferrer" aria-label="X">
-                        <i class="fab fa-x"></i>
-                    </a>
-                    <a href="https://www.youtube.com/@DireitoNaPráticaComYanRenat" target="_blank"
-                        rel="noopener noreferrer" aria-label="YouTube">
-                        <i class="fab fa-youtube"></i>
-                    </a>
-                </div>
-                <a href="#contato" class="btn-cta">Fale Conosco</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Botão Flutuante WhatsApp -->
-    <div class="whatsapp-container">
-        <a href="https://wa.me/5571994012015" target="_blank" rel="noopener noreferrer" class="whatsapp-float"
-            aria-label="Contato via WhatsApp">
-            <i class="fab fa-whatsapp"></i>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Yan Renat Advocacia — página inicial">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="brand-yr.png" alt=""></span>
+        <span class="brand-copy"><strong>Yan Renat</strong><small>Advocacia e Consultoria Jurídica</small></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="#escritorio">O escritório</a><a href="#atuacao">Atuação</a><a href="#artigos">Artigos</a>
+        <a class="nav-contact" href="#contato">Fale conosco <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="header-controls">
+        <a class="account-icon-link" href="login.html" aria-label="Acesse sua conta" title="Acesse sua conta">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path></svg>
         </a>
-        <span class="whatsapp-text">Como posso ajudar?</span>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu"><span></span><span></span></button>
+      </div>
     </div>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Justiça e Excelência Jurídica</h1>
-                <p>Yan Renat Advocacia e Consultoria Jurídica defende seus direitos com estratégias personalizadas.</p>
-                <a href="#contato" class="btn-cta">Entre em Contato</a>
-            </div>
-        </div>
+  </header>
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Advocacia e consultoria jurídica <span class="eyebrow-city">Salvador · Bahia</span></p>
+        <h1>Direito com estratégia.<br><em>Atendimento com atenção.</em></h1>
+        <p class="hero-lead">Atuação personalizada em questões trabalhistas, previdenciárias e migratórias — com rigor técnico, ética e diálogo em cada etapa.</p>
+        <div class="hero-actions"><a class="text-link" href="#escritorio">Conheça o escritório <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-note">Uma escuta atenta.<br><strong>Uma estratégia para cada história.</strong></div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-portrait" src="lawyer-cutout-final.png" alt="Retrato profissional do advogado Yan Renat em terno preto e gravata vermelha">
+        <div class="visual-caption"><span>YAN RENAT</span><span>ADVOGADO · SALVADOR, BA</span></div>
+        <div class="image-note"><span class="image-note-mark" aria-hidden="true">§</span><span>Conhecimento jurídico<br>com olhar humano.</span></div>
+      </div>
+      <div class="hero-bottom"><span>Direito do Trabalho</span><i></i><span>Direito Previdenciário</span><i></i><span>Direito Migratório</span><span class="scroll-cue">Role para conhecer <b>↓</b></span></div>
     </section>
-
-    <!-- Sobre -->
-    <section id="sobre" class="sobre">
-        <div class="container">
-            <h2>Sobre o Escritório</h2>
-            <p>A Yan Renat Advocacia e Consultoria Jurídica foi fundada em 2022 com a missão de oferecer serviços
-                jurídicos de excelência, fundamentados em competência técnica apurada, ética profissional rigorosa e um
-                compromisso inabalável com os melhores resultados para nossos clientes. Nossa equipe é composta por
-                advogados experientes e altamente especializados, capazes de proporcionar um atendimento integral,
-                personalizado e estrategicamente planejado para atender às necessidades únicas de cada caso.</p>
-            <p>Trazemos conosco a solidez da experiência acumulada de
-                nossos profissionais, combinada com um conhecimento profundo do universo jurídico. Essa sinergia nos
-                permite oferecer soluções sob medida, sempre alinhadas aos mais altos padrões de qualidade e dedicação.
-            </p>
-        </div>
+    <section class="intro-section section-shell" id="escritorio">
+      <div class="section-label"><span>01</span><span>O escritório</span></div>
+      <div class="intro-content">
+        <h2>Seriedade no Direito.<br><em>Presença em cada escolha.</em></h2>
+        <div class="intro-text"><p>A Yan Renat Advocacia e Consultoria Jurídica nasceu em 2022 com o propósito de oferecer orientação jurídica de excelência, pautada por ética, conhecimento e dedicação.</p><p>Reunimos a experiência profissional da equipe e um olhar atento às particularidades de cada caso. O trabalho começa pela escuta e se desenvolve com estratégia, clareza e cuidado.</p><a class="text-link dark-link" href="#contato">Vamos conversar sobre o seu caso <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="values-strip"><div><span class="value-icon">01</span><span>Atendimento<br><strong>personalizado</strong></span></div><div><span class="value-icon">02</span><span>Estratégia<br><strong>jurídica</strong></span></div><div><span class="value-icon">03</span><span>Ética e<br><strong>compromisso</strong></span></div></div>
     </section>
-
-    <!-- Áreas de Atuação (3 áreas: Trabalho, Previdenciário, Migratório) -->
-    <section id="areas" class="areas">
-        <div class="container">
-            <h2>Áreas de Atuação</h2>
-            <div class="areas-grid">
-                <!-- Card 1: Direito do Trabalho -->
-                <div class="area-card">
-                    <i class="fas fa-user-tie"></i>
-                    <h3>Direito do Trabalho</h3>
-                    <p>Defesa de direitos trabalhistas, rescisões contratuais, acordos coletivos e assessoria em
-                        relações
-                        de trabalho.</p>
-                </div>
-                <!-- Card 2: Direito Previdenciário -->
-                <div class="area-card">
-                    <i class="fas fa-hand-holding-heart"></i>
-                    <h3>Direito Previdenciário</h3>
-                    <p>Aposentadorias, pensões, auxílios, revisões de benefícios e defesa junto ao INSS com expertise
-                        comprovada.</p>
-                </div>
-                <!-- Card 3: Direito Migratório -->
-                <div class="area-card">
-                    <i class="fas fa-globe"></i>
-                    <h3>Direito Migratório</h3>
-                    <p>Assessoria em imigração, vistos, residência permanente e cidadania, com foco em processos
-                        internacionais e direitos do migrante.</p>
-                </div>
-            </div>
+    <section class="practice-section" id="atuacao">
+      <div class="section-shell practice-shell">
+        <div class="practice-heading"><div class="section-label light-label"><span>02</span><span>Áreas de atuação</span></div><h2>Orientação jurídica<br>para <em>novos caminhos.</em></h2><p>Entenda as frentes em que podemos orientar você. Cada situação merece uma análise própria.</p></div>
+        <div class="practice-list">
+          <article class="practice-row"><span class="practice-number">01</span><div class="practice-main"><h3>Direito do Trabalho</h3><p>Orientação em relações de trabalho, rescisões contratuais e acordos coletivos, para trabalhadores e empresas.</p></div><a class="round-arrow" href="#contato" aria-label="Fale sobre Direito do Trabalho">↗</a></article>
+          <article class="practice-row"><span class="practice-number">02</span><div class="practice-main"><h3>Direito Previdenciário</h3><p>Aposentadorias, pensões, auxílios e revisão de benefícios, com orientação também em questões junto ao INSS.</p></div><a class="round-arrow" href="#contato" aria-label="Fale sobre Direito Previdenciário">↗</a></article>
+          <article class="practice-row"><span class="practice-number">03</span><div class="practice-main"><h3>Direito Migratório</h3><p>Assessoria em imigração, vistos, residência, cidadania e direitos de migrantes em processos no Brasil.</p></div><a class="round-arrow" href="#contato" aria-label="Fale sobre Direito Migratório">↗</a></article>
         </div>
+        <div class="practice-foot"><span>Salvador — BA</span><span>Atendimento individualizado</span></div>
+      </div>
     </section>
-
-    <!-- Artigos Jurídicos -->
-    <section id="artigos" class="artigos">
-        <div class="container">
-            <h2>Artigos Jurídicos</h2>
-            <div id="artigos-grid" class="artigos-grid">
-                <p>Carregando artigos...</p>
-            </div>
-        </div>
+    <section class="articles-section section-shell" id="artigos">
+      <div class="section-label"><span>03</span><span>Artigos jurídicos</span></div>
+      <div class="articles-heading"><h2>Informação clara.<br><em>Direito mais próximo.</em></h2><p>Conteúdo para ajudar você a compreender temas jurídicos importantes. Informação geral não substitui a análise de cada caso.</p></div>
+      <div class="articles-grid" id="article-list"></div>
     </section>
-
-    <!-- Contato -->
-    <section id="contato" class="contato">
-        <div class="container">
-            <h2>Fale Conosco</h2>
-            <div class="contato-info">
-                <p><strong>E-mail:</strong> yanrenatadv@gmail.com</p>
-                <p><strong>Telefone:</strong> +55 71 99401-2015</p>
-                <p><strong>Endereço:</strong> Rua Luís Eduardo Magalhães, 33 - Residencial Três Flores, casa 16 -
-                    Itapuã, Salvador -
-                    BA, 41630-700</p>
-            </div>
-            <p class="contact-instruction">Ou se preferir, utilize o formulário abaixo:</p>
-            <form id="contactForm" action="https://formspree.io/f/xlgdrbzy" method="POST" class="contact-form"
-                novalidate>
-                <input type="text" name="nome" placeholder="Nome" maxlength="80" required>
-                <input type="email" name="email" placeholder="E-mail" maxlength="254" required>
-                <textarea name="mensagem" placeholder="Mensagem" rows="6" maxlength="1000" required></textarea>
-                <input type="hidden" name="_subject" value="Nova mensagem do site - Yan Renat Advocacia">
-                <input type="hidden" name="_next" value="?thankyou#contato">
-                <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-                <input type="text" name="website" tabindex="-1" autocomplete="off"
-                    style="position:absolute; left:-9999px; width:0; height:0; opacity:0; pointer-events:none;">
-                <button type="submit" class="btn-cta" id="contactSubmit">ENVIAR</button>
-            </form>
-            <div id="form-message" aria-live="polite"
-                style="display:none; text-align:center; margin-top:20px; color:#ff8800; font-weight:bold; font-size:1.1em;">
-                Mensagem enviada com sucesso! Em breve retornaremos o contato. Obrigado! </div>
+    <section class="contact-section" id="contato">
+      <div class="contact-shell section-shell">
+        <div class="contact-heading"><div class="section-label light-label"><span>04</span><span>Fale conosco</span></div><h2>O primeiro passo<br>é uma <em>conversa.</em></h2><p>Entre em contato para apresentar sua questão. Vamos orientar você sobre os próximos passos.</p></div>
+        <div class="contact-details">
+          <div class="contact-item"><span class="contact-label">Telefone / WhatsApp</span><a href="tel:+5571994012015">+55 71 99401-2015</a><a class="button button-light contact-whatsapp-button" href="https://wa.me/5571994012015?text=Olá%2C%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a9.1 9.1 0 0 0-7.8 13.8L3 21l4.6-1.2A9.1 9.1 0 1 0 12 2.8Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/><path d="M9 8.1c.2-.3.4-.4.6-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.8 1.1 1.4 2 1.8.2.1.4.1.6-.1l.7-.7c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.2.3.4 0 .3-.1.8-.4 1.1-.3.3-.8.6-1.4.6-.7 0-1.7-.3-2.9-1.1-1.4-.9-2.4-2.3-2.8-3.4-.3-.8-.2-1.4.1-1.9Z" fill="currentColor"/></svg><span class="whatsapp-label">Conversar pelo WhatsApp</span><span class="whatsapp-arrow" aria-hidden="true">↗</span></a></div>
+          <div class="contact-item"><span class="contact-label">E-mail</span><a href="mailto:yanrenatadv@gmail.com">yanrenatadv@gmail.com</a></div>
+          <div class="contact-item"><span class="contact-label">Endereço</span><address>Rua Luís Eduardo Magalhães, 33<br>Residencial Três Flores, casa 16<br>Itapuã, Salvador — BA, 41630-700</address><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Rua%20Lu%C3%ADs%20Eduardo%20Magalh%C3%A3es%2C%2033%2C%20Itapu%C3%A3%2C%20Salvador%20BA%2041630-700" target="_blank" rel="noopener noreferrer">Ver no mapa ↗</a></div>
         </div>
+      </div>
     </section>
-
-    <!-- Rodapé -->
-    <footer class="footer">
-        <div class="container">
-            <!-- Botão Voltar ao Início -->
-            <div class="footer-voltar">
-                <a href="#home" class="btn-cta voltar-topo" aria-label="Voltar ao topo">
-                    <i class="fas fa-chevron-up"></i>
-                </a>
-            </div>
-            <p>&copy; 2026. Yan Renat Advocacia e Consultoria Jurídica. Todos os direitos reservados.</p>
-        </div>
-    </footer>
-
-    <script type="module" src="scripts.js"></script>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="brand-yr.png" alt=""></span><span><strong>Yan Renat Advocacia</strong><small>Advocacia e Consultoria Jurídica</small></span></a><p>Conteúdo informativo. A orientação jurídica depende da análise individual de cada situação.</p><span class="copyright">© <span id="year">2026</span> Yan Renat Advocacia</span></footer>
 </body>
-
 </html>
