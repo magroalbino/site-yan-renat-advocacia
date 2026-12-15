@@ -15,13 +15,25 @@
       </a>`).join('');
   }
 
-  function parseApiResponse(response) {
-    return response.json().then(payload => {
-      if (!response.ok) {
-        throw new Error(payload.error || 'Não foi possível concluir a solicitação.');
-      }
-      return payload;
-    });
+  async function parseApiResponse(response) {
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new Error(
+        `A API retornou uma resposta inesperada (HTTP ${response.status}). Verifique se o servidor está disponível.`
+      );
+    }
+
+    let payload;
+    try {
+      payload = await response.json();
+    } catch {
+      throw new Error('A API retornou uma resposta JSON inválida.');
+    }
+
+    if (!response.ok) {
+      throw new Error(payload.error || 'Não foi possível concluir a solicitação.');
+    }
+    return payload;
   }
 
   function commentTokenKey(commentId) {

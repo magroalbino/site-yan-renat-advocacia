@@ -19,7 +19,7 @@ Abra <http://localhost:3000>. Sem `MONGODB_URI`, as páginas ainda carregam, mas
 
 O GitHub pode continuar sendo o repositório do código, mas o GitHub Pages não executa Node.js nem persiste comentários. Para publicar site e API juntos, importe este mesmo repositório na Vercel e configure `MONGODB_URI` e `SESSION_SECRET`. `ADMIN_EMAIL` e `ADMIN_PASSWORD` são opcionais caso queira uma conta administrativa adicional. Use segredos fortes e mantenha todos os valores fora do Git. Os arquivos do site ficam na raiz; a função da API fica em `api/`.
 
-Em `login.html`, qualquer visitante pode criar uma conta com nome, e-mail e senha (mínimo de 8 caracteres) ou entrar em uma conta existente. O cadastro não exige confirmação por e-mail. A conta `yan` tem acesso ao painel em `admin.html` e pode excluir qualquer comentário; usuários comuns podem remover apenas os próprios. As sessões são assinadas e guardadas em cookie `HttpOnly`, `SameSite=Strict`, com duração de oito horas.
+Em `login.html`, qualquer visitante pode criar uma conta com nome, e-mail e senha (mínimo de 8 caracteres) ou entrar em uma conta existente. O cadastro não exige confirmação por e-mail. A conta `yan` tem acesso ao painel em `admin.html` e pode excluir qualquer comentário; usuários comuns podem remover apenas os próprios. As sessões são assinadas e guardadas em cookie `HttpOnly`, `SameSite=Strict`, com duração de oito horas. Na Vercel, as funções em `api/auth/` e `api/comentarios/` encaminham as rotas aninhadas para a mesma aplicação Express.
 
 ## API de comentários
 
