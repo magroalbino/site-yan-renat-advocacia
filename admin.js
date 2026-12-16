@@ -156,7 +156,7 @@
     try {
       const response = await fetch('api/auth/logout', { method: 'POST' });
       await parseApiResponse(response);
-      window.location.replace('index.html');
+      window.location.replace('/inicio');
     } catch (error) {
       status.hidden = false;
       status.textContent = error.message || 'Não foi possível sair da conta.';

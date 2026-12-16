@@ -31,9 +31,14 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+app.get(['/inicio', '/escritorio', '/atuacao', '/publicacoes', '/contato'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
 app.use(express.static(__dirname, {
   dotfiles: 'ignore',
-  index: 'index.html'
+  index: 'index.html',
+  extensions: ['html']
 }));
 
 app.use((req, res) => {
