@@ -42,7 +42,7 @@ app.get('/artigos', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.get('/artigos/:slug', (req, res) => {
+app.get(['/artigos/:slug', '/api/artigos/:slug'], (req, res) => {
   res.sendFile(path.join(__dirname, 'artigos.html'));
 });
 
