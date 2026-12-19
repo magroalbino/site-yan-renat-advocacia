@@ -35,6 +35,10 @@ app.get(['/inicio', '/escritorio', '/atuacao', '/publicacoes', '/contato'], (req
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+app.get(['/artigos', '/login', '/admin'], (req, res) => {
+  res.sendFile(path.join(__dirname, `${req.path.slice(1)}.html`));
+});
+
 app.use(express.static(__dirname, {
   dotfiles: 'ignore',
   index: 'index.html',
