@@ -1,5 +1,12 @@
 (() => {
   const articles = window.legalArticles || [];
+  if (location.pathname === '/artigos') {
+    const legacySlug = new URLSearchParams(location.search).get('slug');
+    if (legacySlug && articles.some(article => article.slug === legacySlug)) {
+      location.replace(`/artigos/${encodeURIComponent(legacySlug)}`);
+      return;
+    }
+  }
   let accountSession = null;
   let isAdminAuthenticated = false;
   const year = document.querySelector('#year');
@@ -8,7 +15,7 @@
   const list = document.querySelector('#article-list');
   if (list) {
     list.innerHTML = articles.map((article, index) => `
-      <a class="article-card ${index === 0 ? 'featured' : ''}" href="/artigos?slug=${encodeURIComponent(article.slug)}">
+      <a class="article-card ${index === 0 ? 'featured' : ''}" href="/artigos/${encodeURIComponent(article.slug)}">
         <div class="article-meta"><span class="category">${article.category}</span><span>·</span><time>${article.date}</time></div>
         <h3>${article.title}</h3><p>${article.summary}</p>
         <span class="article-read">Ler artigo <span aria-hidden="true">↗</span></span>
@@ -94,7 +101,7 @@
             const headers = isAdminAuthenticated || !authorToken
               ? {}
               : { 'x-autor-token': authorToken };
-            const response = await fetch(`api/comentarios/${encodeURIComponent(comment._id)}`, {
+            const response = await fetch(`/api/comentarios/${encodeURIComponent(comment._id)}`, {
               method: 'DELETE',
               headers
             });
@@ -118,7 +125,7 @@
   async function loadComments(slug, listElement, loadStatus) {
     loadStatus.textContent = 'Carregando comentários…';
     try {
-      const response = await fetch(`api/comentarios/${encodeURIComponent(slug)}?limit=100`);
+      const response = await fetch(`/api/comentarios/${encodeURIComponent(slug)}?limit=100`);
       const payload = await parseApiResponse(response);
       renderComments(slug, payload.comments, listElement, document.querySelector('#comment-form-status'), loadStatus);
     } catch (error) {
@@ -128,10 +135,23 @@
 
   const mount = document.querySelector('#article-content');
   if (mount) {
-    const slug = new URLSearchParams(location.search).get('slug');
+    const pathMatch = location.pathname.match(/^\/artigos\/([^/]+)\/?$/);
+    const slug = pathMatch
+      ? decodeURIComponent(pathMatch[1])
+      : new URLSearchParams(location.search).get('slug');
     const article = articles.find(item => item.slug === slug);
     if (article) {
       document.title = `${article.title} | Yan Renat Advocacia`;
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.append(canonical);
+      }
+      canonical.href = `${window.location.origin}/artigos/${encodeURIComponent(article.slug)}`;
+      if (location.pathname !== `/artigos/${article.slug}`) {
+        window.history.replaceState(null, '', `/artigos/${encodeURIComponent(article.slug)}`);
+      }
       mount.innerHTML = `
         <section class="article-hero">
           <div class="article-hero-inner">
@@ -192,7 +212,7 @@
       async function refreshAccountSession() {
         let sessionError = '';
         try {
-          const response = await fetch('api/auth/session');
+          const response = await fetch('/api/auth/session');
           const payload = await parseApiResponse(response);
           accountSession = payload.authenticated ? payload.account : null;
         } catch (error) {
@@ -213,7 +233,7 @@
         submitButton.disabled = true;
         formStatus.textContent = 'Enviando comentário…';
         try {
-          const response = await fetch(`api/comentarios/${encodeURIComponent(article.slug)}`, {
+          const response = await fetch(`/api/comentarios/${encodeURIComponent(article.slug)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

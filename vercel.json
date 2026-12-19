@@ -1,14 +1,16 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/publicacoes", "destination": "/artigos", "permanent": true }
+    { "source": "/publicacoes", "destination": "/artigos", "permanent": true },
+    { "source": "/publicacoes/:slug", "destination": "/artigos/:slug", "permanent": true }
   ],
   "rewrites": [
     { "source": "/inicio", "destination": "/index.html" },
     { "source": "/escritorio", "destination": "/index.html" },
     { "source": "/atuacao", "destination": "/index.html" },
     { "source": "/contato", "destination": "/index.html" },
-    { "source": "/artigos", "destination": "/artigos.html" },
+    { "source": "/artigos", "destination": "/index.html" },
+    { "source": "/artigos/:slug", "destination": "/artigos.html" },
     { "source": "/login", "destination": "/login.html" },
     { "source": "/admin", "destination": "/admin.html" }
   ]

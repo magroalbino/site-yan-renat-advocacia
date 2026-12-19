@@ -35,12 +35,31 @@ app.get(['/inicio', '/escritorio', '/atuacao', '/contato'], (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.get(['/artigos', '/login', '/admin'], (req, res) => {
+app.get('/artigos', (req, res) => {
+  if (typeof req.query.slug === 'string' && req.query.slug) {
+    return res.sendFile(path.join(__dirname, 'artigos.html'));
+  }
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+app.get('/artigos/:slug', (req, res) => {
+  res.sendFile(path.join(__dirname, 'artigos.html'));
+});
+
+app.get(['/login', '/admin'], (req, res) => {
   res.sendFile(path.join(__dirname, `${req.path.slice(1)}.html`));
 });
 
 app.get('/publicacoes', (req, res) => {
+  const slug = req.query.slug;
+  if (typeof slug === 'string' && slug) {
+    return res.redirect(301, `/artigos/${encodeURIComponent(slug)}`);
+  }
   res.redirect(301, '/artigos');
+});
+
+app.get('/publicacoes/:slug', (req, res) => {
+  res.redirect(301, `/artigos/${encodeURIComponent(req.params.slug)}`);
 });
 
 app.use(express.static(__dirname, {

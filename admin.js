@@ -62,7 +62,7 @@
       if (!window.confirm('Deseja excluir este comentário permanentemente?')) return;
       removeButton.disabled = true;
       try {
-        const response = await fetch(`api/comentarios/${encodeURIComponent(comment._id)}`, {
+        const response = await fetch(`/api/comentarios/${encodeURIComponent(comment._id)}`, {
           method: 'DELETE'
         });
         await parseApiResponse(response);
@@ -86,7 +86,7 @@
       let pages = 1;
       while (page <= pages) {
         const response = await fetch(
-          `api/comentarios/${encodeURIComponent(article.slug)}?limit=100&page=${page}`
+          `/api/comentarios/${encodeURIComponent(article.slug)}?limit=100&page=${page}`
         );
         const payload = await parseApiResponse(response);
         comments.push(...payload.comments);
@@ -133,7 +133,7 @@
 
   async function checkAdminSession() {
     try {
-      const response = await fetch('api/auth/session');
+      const response = await fetch('/api/auth/session');
       const payload = await parseApiResponse(response);
       if (!payload.authenticated) {
         status.textContent = 'Entre na sua conta administrativa para acessar este painel.';
@@ -154,7 +154,7 @@
   logoutButton.addEventListener('click', async () => {
     logoutButton.disabled = true;
     try {
-      const response = await fetch('api/auth/logout', { method: 'POST' });
+      const response = await fetch('/api/auth/logout', { method: 'POST' });
       await parseApiResponse(response);
       window.location.replace('/inicio');
     } catch (error) {
