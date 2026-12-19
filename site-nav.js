@@ -3,7 +3,6 @@
     ['/inicio', 'inicio'],
     ['/escritorio', 'escritorio'],
     ['/atuacao', 'atuacao'],
-    ['/publicacoes', 'artigos'],
     ['/contato', 'contato']
   ]);
   const routeBySection = new Map(

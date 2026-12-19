@@ -135,7 +135,7 @@
       mount.innerHTML = `
         <section class="article-hero">
           <div class="article-hero-inner">
-            <a class="back-link" href="/publicacoes">← Voltar aos artigos</a>
+            <a class="back-link" href="/artigos">← Voltar aos artigos</a>
             <p class="article-kicker">${article.category}</p>
             <h1>${article.title}</h1>
             <p class="article-byline">Publicado em ${article.date} · Atualizado em ${article.updated} · Yan Renat</p>
@@ -244,7 +244,7 @@
         }
       });
     } else {
-      mount.innerHTML = `<section class="article-missing"><p class="eyebrow">Yan Renat Advocacia</p><h1>Artigo não encontrado</h1><p>Este endereço não corresponde a um artigo disponível. Volte à página inicial para consultar as publicações.</p><a href="/publicacoes">Ver artigos jurídicos →</a></section>`;
+      mount.innerHTML = `<section class="article-missing"><p class="eyebrow">Yan Renat Advocacia</p><h1>Artigo não encontrado</h1><p>Este endereço não corresponde a um artigo disponível. Volte à página inicial para consultar as publicações.</p><a href="/artigos">Ver artigos jurídicos →</a></section>`;
     }
   }
 })();

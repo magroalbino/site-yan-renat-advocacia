@@ -31,12 +31,16 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-app.get(['/inicio', '/escritorio', '/atuacao', '/publicacoes', '/contato'], (req, res) => {
+app.get(['/inicio', '/escritorio', '/atuacao', '/contato'], (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.get(['/artigos', '/login', '/admin'], (req, res) => {
   res.sendFile(path.join(__dirname, `${req.path.slice(1)}.html`));
+});
+
+app.get('/publicacoes', (req, res) => {
+  res.redirect(301, '/artigos');
 });
 
 app.use(express.static(__dirname, {
