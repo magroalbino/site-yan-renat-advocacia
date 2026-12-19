@@ -10,6 +10,9 @@
     { "source": "/atuacao", "destination": "/index.html" },
     { "source": "/contato", "destination": "/index.html" },
     { "source": "/artigos", "destination": "/index.html" },
+    { "source": "/artigos/vistos-residencia-permanente-brasil", "destination": "/artigos.html" },
+    { "source": "/artigos/aposentadoria-idade-novas-regras", "destination": "/artigos.html" },
+    { "source": "/artigos/vinculo-empregaticio-pejotizacao-cuidados", "destination": "/artigos.html" },
     { "source": "/artigos/:slug", "destination": "/artigos.html" },
     { "source": "/login", "destination": "/login.html" },
     { "source": "/admin", "destination": "/admin.html" }
