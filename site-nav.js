@@ -1,6 +1,6 @@
 (() => {
   const sectionRoutes = new Map([
-    ['/inicio', 'inicio'],
+    ['/', 'inicio'],
     ['/escritorio', 'escritorio'],
     ['/atuacao', 'atuacao'],
     ['/artigos', 'artigos'],
@@ -24,9 +24,9 @@
   if (isHomePage) {
     const initialRoute = sectionRoutes.has(window.location.pathname)
       ? window.location.pathname
-      : routeBySection.get(window.location.hash.slice(1)) || '/inicio';
+      : routeBySection.get(window.location.hash.slice(1)) || '/';
     window.history.replaceState(null, '', initialRoute);
-    if (initialRoute !== '/inicio') {
+    if (initialRoute !== '/') {
       requestAnimationFrame(() => navigateToSection(initialRoute, { addHistory: false }));
     }
 
@@ -52,7 +52,7 @@
     window.addEventListener('popstate', () => {
       const route = sectionRoutes.has(window.location.pathname)
         ? window.location.pathname
-        : '/inicio';
+        : '/';
       navigateToSection(route, { addHistory: false });
     });
   } else {

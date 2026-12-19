@@ -31,7 +31,11 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-app.get(['/inicio', '/escritorio', '/atuacao', '/contato'], (req, res) => {
+app.get('/inicio', (req, res) => {
+  res.redirect(301, '/');
+});
+
+app.get(['/escritorio', '/atuacao', '/contato'], (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 

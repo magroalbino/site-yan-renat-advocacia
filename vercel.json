@@ -1,11 +1,11 @@
 {
   "cleanUrls": true,
   "redirects": [
+    { "source": "/inicio", "destination": "/", "permanent": true },
     { "source": "/publicacoes", "destination": "/artigos", "permanent": true },
     { "source": "/publicacoes/:slug", "destination": "/artigos/:slug", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/inicio", "destination": "/index.html" },
     { "source": "/escritorio", "destination": "/index.html" },
     { "source": "/atuacao", "destination": "/index.html" },
     { "source": "/contato", "destination": "/index.html" },
