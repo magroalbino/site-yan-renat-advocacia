@@ -12,6 +12,155 @@
   const year = document.querySelector('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 
+  const topButton = document.createElement('button');
+  topButton.type = 'button';
+  topButton.className = 'back-to-top';
+  topButton.setAttribute('aria-label', 'Voltar ao topo da página');
+  topButton.setAttribute('title', 'Voltar ao topo');
+  topButton.innerHTML = '<span aria-hidden="true">↑</span>';
+  topButton.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.body.append(topButton);
+
+  const updateTopButton = () => {
+    topButton.classList.toggle('is-visible', window.scrollY > 360);
+  };
+  window.addEventListener('scroll', updateTopButton, { passive: true });
+  updateTopButton();
+
+  const assistant = document.createElement('aside');
+  assistant.className = 'site-assistant';
+  assistant.setAttribute('aria-label', 'Assistente virtual da Yan Renat Advocacia');
+  assistant.innerHTML = `
+    <button class="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel" aria-label="Abrir chat de atendimento">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M5.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3v-3h-1.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"></path>
+        <path d="M8 10h.01M12 10h.01M16 10h.01"></path>
+      </svg>
+      <span>Assistente virtual</span>
+    </button>
+    <section class="assistant-panel" id="assistant-panel" aria-labelledby="assistant-title" hidden>
+      <header class="assistant-header">
+        <div>
+          <span class="assistant-status"><i></i> Assistente virtual</span>
+          <h2 id="assistant-title">Como podemos ajudar?</h2>
+        </div>
+        <button class="assistant-close" type="button" aria-label="Fechar chat">×</button>
+      </header>
+      <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite">
+        <div class="assistant-message assistant-message--bot">
+          <p>Olá! Posso ajudar com informações sobre áreas de atuação, atendimento e contato.</p>
+        </div>
+      </div>
+      <div class="assistant-suggestions" aria-label="Perguntas sugeridas">
+        <button type="button" data-question="Quais áreas vocês atendem?">Áreas de atuação</button>
+        <button type="button" data-question="Como agendar uma consulta?">Agendar consulta</button>
+        <button type="button" data-question="Qual é o endereço do escritório?">Endereço</button>
+      </div>
+      <form class="assistant-form" id="assistant-form">
+        <label class="sr-only" for="assistant-input">Digite sua pergunta</label>
+        <input id="assistant-input" type="text" maxlength="240" autocomplete="off"
+          placeholder="Digite sua pergunta…">
+        <button type="submit" aria-label="Enviar pergunta">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m21 3-8.1 18-2.2-7.7L3 10.9 21 3Z"></path>
+          </svg>
+        </button>
+      </form>
+      <p class="assistant-disclaimer">Respostas informativas. O atendimento jurídico exige análise individual.</p>
+    </section>`;
+  document.body.append(assistant);
+
+  const assistantToggle = assistant.querySelector('.assistant-toggle');
+  const assistantPanel = assistant.querySelector('.assistant-panel');
+  const assistantClose = assistant.querySelector('.assistant-close');
+  const assistantForm = assistant.querySelector('#assistant-form');
+  const assistantInput = assistant.querySelector('#assistant-input');
+  const assistantMessages = assistant.querySelector('#assistant-messages');
+
+  function setAssistantOpen(open) {
+    assistantPanel.hidden = !open;
+    assistantToggle.setAttribute('aria-expanded', String(open));
+    assistantToggle.setAttribute('aria-label', open ? 'Fechar chat de atendimento' : 'Abrir chat de atendimento');
+    assistant.classList.toggle('is-open', open);
+    if (open) {
+      window.requestAnimationFrame(() => assistantInput.focus());
+    }
+  }
+
+  assistantToggle.addEventListener('click', () => {
+    setAssistantOpen(assistantPanel.hidden);
+  });
+  assistantClose.addEventListener('click', () => setAssistantOpen(false));
+
+  function addAssistantMessage(text, sender) {
+    const message = document.createElement('div');
+    message.className = `assistant-message assistant-message--${sender}`;
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    message.append(paragraph);
+    assistantMessages.append(message);
+    assistantMessages.scrollTop = assistantMessages.scrollHeight;
+  }
+
+  function findAssistantAnswer(question) {
+    const normalized = question
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+    if (/trabalh|demiss|rescis|empresa|clt|empreg/.test(normalized)) {
+      return 'Atendemos questões de Direito do Trabalho para trabalhadores e empresas, incluindo rescisões, acordos e relações de trabalho. Para uma orientação adequada, fale conosco pelo WhatsApp ou envie seu contato.';
+    }
+    if (/previd|aposent|inss|pensao|beneficio|auxilio/.test(normalized)) {
+      return 'Na área previdenciária, podemos orientar sobre aposentadorias, pensões, auxílios, revisão de benefícios e processos junto ao INSS. O procedimento pode variar conforme o histórico contributivo.';
+    }
+    if (/migr|visto|cidadania|residencia|imigr|estrangeir/.test(normalized)) {
+      return 'Na área migratória, oferecemos orientação sobre vistos, residência, cidadania, imigração e direitos de estrangeiros no Brasil.';
+    }
+    if (/area|atuac|especialidad|servic/.test(normalized)) {
+      return 'O escritório atua nas áreas de Direito do Trabalho, Direito Previdenciário e Direito Migratório.';
+    }
+    if (/agend|consulta|atend|conversa|falar|contato|whatsapp/.test(normalized)) {
+      return 'Você pode solicitar um atendimento pelo WhatsApp (71 99144-8479), pelo e-mail yanrenatadv@gmail.com ou pela seção “Fale conosco” do site.';
+    }
+    if (/endereco|local|onde fica|morada|escritorio/.test(normalized)) {
+      return 'O escritório fica na Rua Luís Eduardo Magalhães, 33 — Residencial Três Flores, casa 16, Itapuã, Salvador — BA, 41630-700.';
+    }
+    if (/horario|hora|aberto|funciona/.test(normalized)) {
+      return 'O horário de atendimento pode ser combinado diretamente com a equipe pelo WhatsApp ou e-mail.';
+    }
+    if (/valor|preco|honorario|quanto custa|custo/.test(normalized)) {
+      return 'Os honorários dependem da natureza e da complexidade de cada caso. Você pode solicitar uma avaliação pelo WhatsApp ou pelos canais de contato.';
+    }
+    if (/oi|ola|bom dia|boa tarde|boa noite|obrigad|valeu/.test(normalized)) {
+      return 'Estou à disposição. Você pode perguntar sobre áreas de atuação, atendimento, contato ou endereço do escritório.';
+    }
+    return 'Posso orientar sobre Direito do Trabalho, Previdenciário e Migratório, bem como horários, contato e agendamento. Para sua situação específica, prefira falar diretamente com a equipe pelo WhatsApp ou e-mail.';
+  }
+
+  function submitAssistantQuestion(question) {
+    const cleanQuestion = question.trim();
+    if (!cleanQuestion) return;
+    addAssistantMessage(cleanQuestion, 'user');
+    assistantInput.value = '';
+    window.setTimeout(() => {
+      addAssistantMessage(findAssistantAnswer(cleanQuestion), 'bot');
+    }, 350);
+  }
+
+  assistantForm.addEventListener('submit', event => {
+    event.preventDefault();
+    submitAssistantQuestion(assistantInput.value);
+  });
+
+  assistant.querySelectorAll('[data-question]').forEach(button => {
+    button.addEventListener('click', () => {
+      submitAssistantQuestion(button.dataset.question || '');
+    });
+  });
+
   const list = document.querySelector('#article-list');
   if (list) {
     list.innerHTML = articles.map((article, index) => `
