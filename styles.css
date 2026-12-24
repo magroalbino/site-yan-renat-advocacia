@@ -101,6 +101,23 @@
 .brand-logo{display:block;width:100%;height:100%;object-fit:cover}
 .hero-note{display:block;padding-left:12px;border-left:1px solid var(--copper);font-size:12px}
 
+/* Mantém a marca do rodapé idêntica à marca do cabeçalho. */
+.site-header .brand-mark,
+.footer-brand .brand-mark{
+  border-radius:0;
+  overflow:hidden;
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+}
+@media(max-width:680px){
+  .footer-brand .brand-mark{
+    width:39px;
+    height:39px;
+    flex-basis:39px;
+  }
+}
+
 /* Composição do retrato profissional no destaque do site. */
 .hero-visual{background:linear-gradient(150deg,#e4ddd1 0%,#c7d1c7 55%,#a9b9ae 100%);overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;justify-content:center}
 .hero-visual::before{content:"";position:absolute;z-index:0;left:14%;right:14%;top:12%;bottom:0;border-radius:48% 48% 0 0;background:linear-gradient(150deg,#a1b3a4 0%,#bdc8bc 72%,#9daea2 100%)}
@@ -178,3 +195,30 @@
   .assistant-panel{position:fixed;right:14px;bottom:122px;width:calc(100vw - 28px);height:min(520px,calc(100vh - 150px))}
   .assistant-disclaimer{font-size:7px}
 }
+
+/* Contraste consistente em textos secundários e metadados. */
+:root{
+  --muted:#59625d;
+  --copper:#99643a;
+}
+.brand-copy small,.footer-brand small,
+.eyebrow-city,.hero-note,.hero-bottom,.scroll-cue,
+.section-label,.intro-text p,.values-strip>div,
+.articles-heading p,.article-meta,.article-card p,
+.comment-status,.comments-header p,.comment-card time,
+.account-intro,.account-mode-switch button,.admin-panel-intro,.admin-empty,
+.article-notice,.article-missing p,.article-sources li,
+.assistant-disclaimer,.admin-panel-toolbar>p,.commenting-as{
+  color:#515952;
+}
+.main-nav a{color:#515952}
+.hero-lead{color:#505851}
+.article-byline{color:#e1e7e3}
+.practice-heading>p,.practice-main p,.practice-foot,
+.light-label{color:#d5ddd8}
+.article-notice{color:#515952}
+.account-mode-switch button{color:#515952}
+.account-mode-switch button[aria-pressed=true]{color:var(--pine)}
+.assistant-disclaimer{color:#515952}
+.assistant-form input::placeholder{color:#626a64}
+.site-footer>p,.copyright{color:#515952}
