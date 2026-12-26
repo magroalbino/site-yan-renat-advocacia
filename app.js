@@ -39,6 +39,10 @@ app.get(['/escritorio', '/atuacao', '/contato'], (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+app.get(['/termos-de-uso', '/politica-de-privacidade'], (req, res) => {
+  res.sendFile(path.join(__dirname, `${req.path.slice(1)}.html`));
+});
+
 app.get('/artigos', (req, res) => {
   if (typeof req.query.slug === 'string' && req.query.slug) {
     return res.sendFile(path.join(__dirname, 'artigos.html'));
